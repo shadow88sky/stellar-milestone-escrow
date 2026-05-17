@@ -1,3 +1,4 @@
+import { formatTokenAmount as formatTokenAmountValue } from "@/lib/utils";
 import { Milestone, MilestoneStatus } from "./milestone";
 
 export type EscrowStatus =
@@ -97,10 +98,5 @@ export function computeEscrowProgress(escrow: Escrow): number {
 }
 
 export function formatTokenAmount(amount: bigint, decimals: number): string {
-  const divisor = BigInt(10 ** decimals);
-  const whole = amount / divisor;
-  const remainder = amount % divisor;
-  if (remainder === 0n) return whole.toString();
-  const remainderStr = remainder.toString().padStart(decimals, "0").slice(0, 4);
-  return `${whole}.${remainderStr}`;
+  return formatTokenAmountValue(amount, decimals);
 }
